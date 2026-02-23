@@ -15,11 +15,7 @@ const DetailTable: React.FC<DetailPanelProps> = ({ detail, open, onToggle }) => 
     <div className="detail-panel">
       <div className="detail-panel__header">
         <h3>Detalle de reglas</h3>
-        <button
-          type="button"
-          className="detail-panel__toggle"
-          onClick={onToggle}
-        >
+        <button type="button" className="detail-panel__toggle" onClick={onToggle}>
           {open ? "Ocultar" : "Ver"} detalle
         </button>
       </div>

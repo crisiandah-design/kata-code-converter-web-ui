@@ -9,7 +9,7 @@
     "build:st": "APP_ENV=st webpack --mode production",
     "build:pr": "APP_ENV=pr webpack --mode production",
     "test": "jest",
-    "format": "prettier --write \"src/**/*.{ts,tsx,scss,css,md}\""
+    "prettier": "prettier --write \"src/**/*.{ts,tsx,scss,css,md}\""
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.1",

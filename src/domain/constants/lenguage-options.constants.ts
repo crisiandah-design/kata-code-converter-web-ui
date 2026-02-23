@@ -1,6 +1,6 @@
 export const SOURCE_LANGUAGE_OPTIONS = [
   { value: "COBOL", label: "COBOL" },
-  { value: "DELPHI", label: "Delphi" },
+  { value: "DELPHI", label: "Delphi" }
 ];
 
 export const TARGET_LANGUAGE_OPTIONS = [

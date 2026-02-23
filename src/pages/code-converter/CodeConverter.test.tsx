@@ -1,5 +1,5 @@
-describe('CodeConverter', () => {
-  it('basic sanity', () => {
+describe("CodeConverter", () => {
+  it("basic sanity", () => {
     expect(true).toBe(true);
   });
 });

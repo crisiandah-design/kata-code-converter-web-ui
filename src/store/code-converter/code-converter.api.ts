@@ -1,11 +1,6 @@
-import type {
-  CodeConverterRequest,
-  TransformResponseModel
-} from "./code-converter.entity";
+import type { CodeConverterRequest, TransformResponseModel } from "./code-converter.entity";
 import { createDefaultHeaders } from "../../utils/default-headers";
 import { API_BASE_URL } from "../../env";
-
-
 
 const ENDPOINT = `${API_BASE_URL}/kata-senior/V1/transform`;
 
@@ -41,14 +36,14 @@ export const convertCodeApi = async (
       console.error("API error response:", errorText);
     }
 
-    const err = new Error(
-      message || `Error al convertir el código (status ${status})`
-    ) as Error & { status?: number };
+    const err = new Error(message || `Error al convertir el código (status ${status})`) as Error & {
+      status?: number;
+    };
     err.status = status;
     throw err;
   }
 
-  const data = await response.json(); // as ConvertCodeApiResponse
+  const data = await response.json();
   console.log("API response:", data);
   return {
     code: data?.data?.code ?? "",

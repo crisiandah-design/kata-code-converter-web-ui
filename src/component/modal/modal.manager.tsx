@@ -3,11 +3,7 @@ import Swal from "sweetalert2";
 import { modalSignal } from "../../signals/modal/modal.signal";
 
 const ModalManager: React.FC = () => {
-  const modalState = useSyncExternalStore(
-    modalSignal.subscribe,
-    modalSignal.get,
-    modalSignal.get
-  );
+  const modalState = useSyncExternalStore(modalSignal.subscribe, modalSignal.get, modalSignal.get);
 
   useEffect(() => {
     if (!modalState.isOpen) {

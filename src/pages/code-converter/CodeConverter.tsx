@@ -9,7 +9,10 @@ import {
 } from "../../store/code-converter/code-converter.select";
 import DetailTable from "../../component/detail-table/detail-table";
 import "./CodeConverter.scss";
-import { SOURCE_LANGUAGE_OPTIONS, TARGET_LANGUAGE_OPTIONS } from "../../domain/constants/lenguage-options.constants";
+import {
+  SOURCE_LANGUAGE_OPTIONS,
+  TARGET_LANGUAGE_OPTIONS
+} from "../../domain/constants/lenguage-options.constants";
 
 const CodeConverter: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -22,7 +25,7 @@ const CodeConverter: React.FC = () => {
   const [input, setInput] = useState("");
   const [showDetail, setShowDetail] = useState(true);
 
-  useEffect (() => {
+  useEffect(() => {
     setSourceLanguage(SOURCE_LANGUAGE_OPTIONS[0].value);
     setTargetLanguage(TARGET_LANGUAGE_OPTIONS[0].value);
   }, []);
@@ -59,10 +62,7 @@ const CodeConverter: React.FC = () => {
     <section className="code-converter">
       <header className="code-converter__header">
         <h2>Code Converter</h2>
-        <p>
-          Selecciona el lenguaje de origen y destino, pega tu código y presiona
-          convertir.
-        </p>
+        <p>Selecciona el lenguaje de origen y destino, pega tu código y presiona convertir.</p>
       </header>
       <div className="code-converter__controls">
         <div className="code-converter__field">
@@ -96,9 +96,7 @@ const CodeConverter: React.FC = () => {
         </div>
       </div>
 
-      {validationMessage && (
-        <p className="code-converter__validation">{validationMessage}</p>
-      )}
+      {validationMessage && <p className="code-converter__validation">{validationMessage}</p>}
 
       <div className="code-converter__textareas">
         <div className="code-converter__field">
@@ -114,12 +112,7 @@ const CodeConverter: React.FC = () => {
 
         <div className="code-converter__field">
           <label htmlFor="output-code">Código convertido</label>
-          <textarea
-            id="output-code"
-            value={result?.code ?? ""}
-            readOnly
-            rows={10}
-          />
+          <textarea id="output-code" value={result?.code ?? ""} readOnly rows={10} />
         </div>
       </div>
 

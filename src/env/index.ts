@@ -17,7 +17,6 @@ const currentEnv = (
   "local"
 ).toLowerCase() as EnvironmentName;
 
-export const environment: Environment =
-  environments[currentEnv] || environmentLocal;
+export const environment: Environment = environments[currentEnv] || environmentLocal;
 
 export const API_BASE_URL = environment.apiBaseUrl;

@@ -7,7 +7,6 @@ export type ErrorHandlerOptions = {
   loadingMessage?: string;
   errorMessage?: string;
   throwOnError?: boolean;
-  /** Si true (default), un AsyncThunk rechazado se trata como error */
   treatRejectedActionAsError?: boolean;
 };
 
@@ -37,7 +36,7 @@ export async function errorHandler<T>(
 ): Promise<T> {
   const showLoader = options?.showLoader !== false;
   const showModalOnError = options?.showModalOnError !== false;
-  const throwOnError = options?.throwOnError === true; // por defecto no relanzar, solo mostrar modal
+  const throwOnError = options?.throwOnError === true;
 
   if (showLoader) {
     loaderSignal.set({
@@ -51,9 +50,7 @@ export async function errorHandler<T>(
     return ensureOkOrThrow<T>(result, options);
   } catch (error: any) {
     const message =
-      options?.errorMessage ??
-      error?.message ??
-      "Ocurrió un error al procesar la solicitud.";
+      options?.errorMessage ?? error?.message ?? "Ocurrió un error al procesar la solicitud.";
 
     if (showModalOnError) {
       modalSignal.set({

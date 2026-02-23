@@ -20,11 +20,3 @@ export interface CodeConverterState {
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
 }
-
-/* export interface CodeConvertApiResponse {
-  status?: number;
-  message?: string;
-  data?: {
-    code?: string;
-  };
-} */
